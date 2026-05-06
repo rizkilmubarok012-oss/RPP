@@ -1,0 +1,502 @@
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #e8e8e8;
+    padding: 20px;
+}
+
+/* LAYOUT UTAMA */
+.app-layout {
+    display: flex;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-header {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.sidebar-header h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+}
+
+.sidebar-btn-new {
+    width: 100%;
+    padding: 10px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.sidebar-btn-new:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+}
+
+.module-list {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.module-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.module-item:hover {
+    background: #f8f9fa;
+}
+
+.module-item.active {
+    background: #e8f5e9;
+    border-left: 4px solid #27ae60;
+}
+
+.module-title {
+    flex: 1;
+    font-weight: 500;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.module-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.module-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.module-actions button:hover {
+    background: rgba(0,0,0,0.1);
+}
+
+.btn-rename-module:hover {
+    color: #2980b9;
+}
+
+.btn-delete-module:hover {
+    color: #e74c3c;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOOLBAR */
+.main-toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #2c3e50;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toolbar-left {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar-btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 13px;
+}
+
+.btn-save {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-print {
+    background: #2980b9;
+    color: white;
+}
+
+.btn-reset {
+    background: #e67e22;
+    color: white;
+}
+
+.btn-duplicate {
+    background: #8e44ad;
+    color: white;
+}
+
+.toolbar-btn:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.status {
+    color: #2ecc71;
+    background: #1a1a2e;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CONTAINER A4 */
+.a4-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 8px;
+}
+
+/* KOP */
+.kop-word {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 3px double #1a3c34;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.kop-logo-area {
+    flex-shrink: 0;
+    width: 100px;
+    text-align: center;
+}
+
+.logo-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.school-logo {
+    max-width: 90px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.upload-logo-btn {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 4px 8px;
+    font-size: 10px;
+    background: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-logo-btn:hover {
+    background: #d5dbdb;
+}
+
+.kop-text-area {
+    flex: 1;
+    text-align: center;
+}
+
+.kop-text-area h2 {
+    font-size: 14pt;
+    color: #2c3e2f;
+    margin: 0;
+}
+
+.kop-text-area h1 {
+    font-size: 18pt;
+    color: #1a3c34;
+    margin: 5px 0;
+}
+
+.kop-text-area p {
+    font-size: 11pt;
+    margin: 5px 0;
+}
+
+.kop-text-area h3 {
+    font-size: 13pt;
+    margin-top: 8px;
+}
+
+/* SECTION */
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 14pt;
+    background: #f0f3f0;
+    padding: 6px 12px;
+    border-left: 6px solid #1a3c34;
+    margin-bottom: 12px;
+    color: #1a3c34;
+}
+
+/* TABEL INFO */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.info-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+/* QUILL EDITOR */
+.ql-container {
+    min-height: 100px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    margin-bottom: 10px;
+}
+
+.ql-editor {
+    min-height: 80px;
+}
+
+.ql-toolbar {
+    background: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+/* TANDA TANGAN */
+.ttd-word {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px dashed #aaa;
+}
+
+.ttd-kiri, .ttd-kanan {
+    width: 45%;
+    text-align: center;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.close-modal, .close-rename {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logo-preview {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.logo-preview img {
+    max-width: 150px;
+    max-height: 150px;
+}
+
+.modal-btn {
+    padding: 8px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #27ae60;
+    color: white;
+}
+
+.modal-btn.remove {
+    background: #e74c3c;
+}
+
+#renameInput {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* PRINT CSS */
+@media print {
+    .sidebar, .main-toolbar, .modal, .ql-toolbar, .ql-toolbar.ql-snow,
+    .upload-logo-btn, .modal-btn, .toolbar-btn, .status, .module-list,
+    .module-item, .sidebar-header, .btn-rename-module, .btn-delete-module,
+    [class*="ql-"]:not(.ql-editor) {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .app-layout {
+        display: block !important;
+    }
+    
+    .a4-container {
+        width: 100%;
+        min-height: 297mm;
+        padding: 15mm;
+        margin: 0 auto;
+        box-shadow: none;
+        background: white;
+    }
+    
+    .ql-container {
+        border: none !important;
+        padding: 0 !important;
+    }
+    
+    .ql-editor {
+        padding: 0 !important;
+    }
+    
+    [contenteditable="true"] {
+        border: none !important;
+    }
+    
+    .kop-word {
+        page-break-after: avoid;
+    }
+    
+    .section {
+        page-break-inside: avoid;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .app-layout {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+    
+    .module-list {
+        max-height: 300px;
+    }
+    
+    .a4-container {
+        padding: 12px;
+    }
+    
+    .kop-word {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .kop-logo-area {
+        width: auto;
+    }
+    
+    .main-toolbar {
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 20px;
+    }
+    
+    .toolbar-left {
+        justify-content: center;
+    }
+    
+    .ttd-word {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .ttd-kiri, .ttd-kanan {
+        width: 100%;
+    }
+    
+    .ql-toolbar.ql-snow {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

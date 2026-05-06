@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Modul Ajar Digital - Multi Modul System</title>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- SIDEBAR KIRI -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>📚 DAFTAR MODUL</h3>
+            <button id="createModuleBtn" class="sidebar-btn-new">+ Modul Baru</button>
+        </div>
+        <div class="module-list" id="moduleList">
+            <!-- Module items akan di generate oleh JS -->
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA KANAN -->
+    <div class="main-content">
+        <!-- Toolbar Utama -->
+        <div class="main-toolbar">
+            <div class="toolbar-left">
+                <button id="saveBtn" class="toolbar-btn btn-save">💾 Simpan</button>
+                <button id="printBtn" class="toolbar-btn btn-print">🖨️ Cetak PDF</button>
+                <button id="resetBtn" class="toolbar-btn btn-reset">🗑️ Reset</button>
+                <button id="duplicateBtn" class="toolbar-btn btn-duplicate">📋 Duplikat</button>
+            </div>
+            <div class="toolbar-right">
+                <span class="status" id="saveStatus">✅ Tersimpan</span>
+            </div>
+        </div>
+
+        <!-- Container Utama A4 -->
+        <div class="a4-container" id="a4Container">
+            <!-- KOP -->
+            <div class="kop-word">
+                <div class="kop-logo-area">
+                    <div class="logo-wrapper">
+                        <img id="schoolLogo" class="school-logo" src="" alt="Logo Sekolah" style="display: none;">
+                        <button id="uploadLogoBtn" class="upload-logo-btn">+ Upload Logo</button>
+                    </div>
+                </div>
+                <div class="kop-text-area" contenteditable="true" id="kopText"></div>
+            </div>
+
+            <!-- INFORMASI UMUM -->
+            <div class="section">
+                <h3 class="section-title">A. INFORMASI UMUM</h3>
+                <table class="info-table" id="infoTable" contenteditable="true">
+                    <tr><td width="35%">Satuan Pendidikan</td><td>: </td></tr>
+                    <tr><td>Kelas / Fase</td><td>: </td></tr>
+                    <tr><td>Semester</td><td>: </td></tr>
+                    <tr><td>Mata Pelajaran</td><td>: </td></tr>
+                    <tr><td>Materi Pokok</td><td>: </td></tr>
+                    <tr><td>Alokasi Waktu</td><td>: </td></tr>
+                    <tr><td>Model Pembelajaran</td><td>: </td></tr>
+                    <tr><td>Profil Pelajar Pancasila</td><td>: </td></tr>
+                    <tr><td>Tahun Penyusunan</td><td>: </td></tr>
+                </table>
+            </div>
+
+            <!-- SEMUA SECTION -->
+            <div class="section"><h3 class="section-title">B. KOMPETENSI AWAL</h3><div class="rich-editor" id="kompetensiAwal"></div></div>
+            <div class="section"><h3 class="section-title">C. TUJUAN PEMBELAJARAN</h3><div class="rich-editor" id="tujuanPembelajaran"></div></div>
+            <div class="section"><h3 class="section-title">D. PEMAHAMAN BERMAKNA</h3><div class="rich-editor" id="pemahamanBermakna"></div></div>
+            <div class="section"><h3 class="section-title">E. PERTANYAAN PEMANTIK</h3><div class="rich-editor" id="pertanyaanPemantik"></div></div>
+            <div class="section"><h3 class="section-title">F. KEGIATAN PEMBELAJARAN</h3><div class="rich-editor" id="kegiatanPembelajaran"></div></div>
+            <div class="section"><h3 class="section-title">G. ASESMEN</h3><div class="rich-editor" id="asesmen"></div></div>
+            <div class="section"><h3 class="section-title">H. DIFERENSIASI PEMBELAJARAN</h3><div class="rich-editor" id="diferensiasi"></div></div>
+            <div class="section"><h3 class="section-title">I. MEDIA DAN SUMBER BELAJAR</h3><div class="rich-editor" id="mediaSumber"></div></div>
+            <div class="section"><h3 class="section-title">J. REFLEKSI</h3><div class="rich-editor" id="refleksi"></div></div>
+            <div class="section"><h3 class="section-title">K. LAMPIRAN</h3><div class="rich-editor" id="lampiran"></div></div>
+
+            <!-- TANDA TANGAN -->
+            <div class="ttd-word" id="ttdWord" contenteditable="true">
+                <div class="ttd-kiri">
+                    <p>Mengetahui,</p>
+                    <p>Kepala Sekolah</p>
+                    <br><br><br>
+                    <p>(_______________________)</p>
+                    <p>NIP. __________________</p>
+                </div>
+                <div class="ttd-kanan">
+                    <p>[Nama Kota], Januari 2025</p>
+                    <p>Guru Mata Pelajaran</p>
+                    <br><br><br>
+                    <p>(_______________________)</p>
+                    <p>NIP. __________________</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL UPLOAD LOGO -->
+<div id="logoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Upload Logo Sekolah</h3>
+        <input type="file" id="modalLogoInput" accept="image/*">
+        <div id="logoPreview" class="logo-preview"></div>
+        <button id="confirmLogoBtn" class="modal-btn">Gunakan Logo</button>
+        <button id="removeLogoBtn" class="modal-btn remove">Hapus Logo</button>
+    </div>
+</div>
+
+<!-- MODAL RENAME MODUL -->
+<div id="renameModal" class="modal">
+    <div class="modal-content">
+        <span class="close-rename">&times;</span>
+        <h3>Edit Nama Modul</h3>
+        <input type="text" id="renameInput" placeholder="Nama modul...">
+        <button id="confirmRenameBtn" class="modal-btn">Simpan</button>
+        <button id="cancelRenameBtn" class="modal-btn remove">Batal</button>
+    </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
